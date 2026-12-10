@@ -1,0 +1,23 @@
+<div class="random-box">
+  <h2>Generator liczb losowych</h2>
+
+  <p>Zakres: 1 - {{ max }}</p>
+
+  <button (click)="generateNumber()">
+    Losuj liczbę
+  </button>
+
+  @if (number !== null) {
+    <h3>Wylosowana liczba: {{ number }}</h3>
+
+    @if (number <= max / 2) {
+      <p style="color: green;">
+        Liczba jest mniejsza lub równa połowie maksimum!
+      </p>
+    } @else {
+      <p style="color: red;">
+        Liczba jest większa od połowy maksimum!
+      </p>
+    }
+  }
+</div>

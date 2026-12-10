@@ -1,0 +1,22 @@
+<div class="list-box">
+  <h2>Moja lista</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="newItem"
+    placeholder="Wpisz nowy element"
+  >
+
+  <button (click)="addItem()">Dodaj</button>
+
+  <ul>
+    @for (item of items; track $index) {
+      <li>
+        {{ item }}
+        <a href="#" (click)="removeItem($index); $event.preventDefault()">
+          usuń
+        </a>
+      </li>
+    }
+  </ul>
+</div>
