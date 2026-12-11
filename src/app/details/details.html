@@ -1,0 +1,17 @@
+<h2>Dane meteorologiczne</h2>
+
+@if (weather) {
+  <div class="weather-details">
+    <h3>Pomiar dla lokalizacji ID: {{ locationId }}</h3>
+
+    <p>Temperatura: {{ weather.temperature }} °C</p>
+    <p>Wilgotność: {{ weather.humidity }} %</p>
+    <p>Ciśnienie: {{ weather.pressure }} hPa</p>
+    <p>Prędkość wiatru: {{ weather.windSpeed }} km/h</p>
+    <p>Warunki: {{ weather.description }}</p>
+  </div>
+} @else {
+  <p>Nie znaleziono danych dla wybranej lokalizacji.</p>
+}
+
+<a routerLink="/">Powrót do listy lokalizacji</a>

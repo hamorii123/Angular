@@ -1,11 +1,12 @@
-<h1>{{ message }}</h1>
+<header>
+  <h1>Aplikacja meteorologiczna</h1>
+  <p>Wizualizacja danych meteorologicznych</p>
+</header>
 
-<h2>Dwa generatory liczb losowych</h2>
+<nav>
+  <a routerLink="/">Lokalizacje</a>
+</nav>
 
-<app-random [max]="10"></app-random>
-
-<app-random [max]="100"></app-random>
-
-<hr>
-
-<app-list></app-list>
+<main>
+  <router-outlet></router-outlet>
+</main>

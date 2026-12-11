@@ -1,0 +1,12 @@
+<h2>Lista lokalizacji</h2>
+
+<p>Wybierz lokalizację, aby zobaczyć dane meteorologiczne:</p>
+
+<ul>
+  @for (location of locations; track location.id) {
+    <li>
+      {{ location.name }} ({{ location.country }})
+      – <a [routerLink]="['/details', location.id]">Zobacz pomiary</a>
+    </li>
+  }
+</ul>

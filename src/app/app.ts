@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Random } from './random/random';
-import { List } from './list/list';
+import { RouterOutlet, RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Random, List],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  message: string = 'Witaj w mojej aplikacji Angular';
 }

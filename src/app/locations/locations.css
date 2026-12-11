@@ -1,0 +1,20 @@
+h2 {
+  margin-bottom: 10px;
+}
+
+ul {
+  padding-left: 25px;
+}
+
+li {
+  margin: 12px 0;
+}
+
+a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
