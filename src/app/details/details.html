@@ -1,17 +1,108 @@
 <h2>Dane meteorologiczne</h2>
 
-@if (weather) {
-  <div class="weather-details">
-    <h3>Pomiar dla lokalizacji ID: {{ locationId }}</h3>
+<div class="variant-switch">
+  <button
+    mat-stroked-button
+    [class.selected]="variant === 1"
+    (click)="changeVariant(1)">
+    Wariant 1 – lista
+  </button>
 
-    <p>Temperatura: {{ weather.temperature }} °C</p>
-    <p>Wilgotność: {{ weather.humidity }} %</p>
-    <p>Ciśnienie: {{ weather.pressure }} hPa</p>
-    <p>Prędkość wiatru: {{ weather.windSpeed }} km/h</p>
-    <p>Warunki: {{ weather.description }}</p>
-  </div>
+  <button
+    mat-stroked-button
+    [class.selected]="variant === 2"
+    (click)="changeVariant(2)">
+    Wariant 2 – kafelki
+  </button>
+</div>
+
+@if (weather) {
+  @if (variant === 1) {
+    <mat-card class="weather-list-card">
+      <mat-card-header>
+        <mat-card-title>Prognoza pogody</mat-card-title>
+        <mat-card-subtitle>
+          Lokalizacja ID: {{ locationId }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="weather-row">
+          <span>Temperatura</span>
+          <strong>{{ weather.temperature }} °C</strong>
+        </div>
+
+        <div class="weather-row">
+          <span>Wilgotność</span>
+          <strong>{{ weather.humidity }} %</strong>
+        </div>
+
+        <div class="weather-row">
+          <span>Ciśnienie</span>
+          <strong>{{ weather.pressure }} hPa</strong>
+        </div>
+
+        <div class="weather-row">
+          <span>Prędkość wiatru</span>
+          <strong>{{ weather.windSpeed }} km/h</strong>
+        </div>
+
+        <div class="weather-row">
+          <span>Warunki</span>
+          <strong>{{ weather.description }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  @if (variant === 2) {
+    <mat-card class="weather-dashboard">
+      <mat-card-header>
+        <mat-card-title>Warunki pogodowe</mat-card-title>
+        <mat-card-subtitle>
+          Szczegółowe pomiary – lokalizacja ID: {{ locationId }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="weather-grid">
+          <div class="weather-tile temperature">
+            <span>Temperatura</span>
+            <strong>{{ weather.temperature }} °C</strong>
+          </div>
+
+          <div class="weather-tile">
+            <span>Wilgotność</span>
+            <strong>{{ weather.humidity }} %</strong>
+          </div>
+
+          <div class="weather-tile">
+            <span>Ciśnienie</span>
+            <strong>{{ weather.pressure }} hPa</strong>
+          </div>
+
+          <div class="weather-tile">
+            <span>Prędkość wiatru</span>
+            <strong>{{ weather.windSpeed }} km/h</strong>
+          </div>
+
+          <div class="weather-tile conditions">
+            <span>Warunki atmosferyczne</span>
+            <strong>{{ weather.description }}</strong>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
 } @else {
-  <p>Nie znaleziono danych dla wybranej lokalizacji.</p>
+  <mat-card class="error-card">
+    <mat-card-content>
+      <h3>Brak danych meteorologicznych</h3>
+      <p>Nie znaleziono pomiarów dla wybranej lokalizacji.</p>
+    </mat-card-content>
+  </mat-card>
 }
 
-<a routerLink="/">Powrót do listy lokalizacji</a>
+<a mat-raised-button color="primary" routerLink="/" class="back-button">
+  Powrót do listy lokalizacji
+</a>

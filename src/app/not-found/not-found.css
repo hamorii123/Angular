@@ -1,0 +1,92 @@
+.variant-switch {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.variant-switch button.selected {
+  background-color: #d7e8ff;
+  border-color: #1976d2;
+  color: #174b85;
+}
+
+/* Wariant 1 – karta */
+
+.error-card {
+  max-width: 650px;
+  padding: 12px;
+  border-left: 5px solid #d9534f;
+  border-radius: 10px;
+}
+
+.error-card mat-card-title {
+  color: #a93232;
+}
+
+.error-card mat-card-content {
+  padding-top: 15px;
+  line-height: 1.6;
+}
+
+.url {
+  padding: 10px;
+  background: #f1f4f8;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  color: #174b85;
+  font-weight: 600;
+}
+
+/* Wariant 2 – ekran 404 */
+
+.error-screen {
+  display: flex;
+  justify-content: center;
+  padding: 35px 10px;
+}
+
+.error-screen-card {
+  width: 100%;
+  max-width: 700px;
+  padding: 35px 20px;
+  border-radius: 18px;
+  text-align: center;
+  background: #edf4ff;
+}
+
+.error-number {
+  font-size: clamp(90px, 18vw, 150px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #1976d2;
+  margin-bottom: 20px;
+}
+
+.error-screen h2 {
+  color: #263b53;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.error-screen p {
+  color: #617386;
+  line-height: 1.6;
+}
+
+.requested-url {
+  margin: 22px auto;
+  padding: 12px;
+  max-width: 450px;
+  background: white;
+  border-radius: 8px;
+  color: #617386;
+  overflow-wrap: anywhere;
+}
+
+.requested-url strong {
+  display: block;
+  margin-top: 6px;
+  color: #174b85;
+}

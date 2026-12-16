@@ -1,0 +1,129 @@
+h2 {
+  color: #263b53;
+  margin-bottom: 12px;
+}
+
+.variant-switch {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.variant-switch button.selected {
+  background-color: #d7e8ff;
+  border-color: #1976d2;
+  color: #174b85;
+}
+
+/* Wariant 1 – lista */
+
+.weather-list-card {
+  max-width: 700px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.weather-list-card mat-card-content {
+  padding-top: 15px;
+}
+
+.weather-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 8px;
+  border-bottom: 1px solid #dce5ee;
+}
+
+.weather-row:last-child {
+  border-bottom: none;
+}
+
+.weather-row span {
+  color: #617386;
+}
+
+.weather-row strong {
+  color: #174b85;
+  text-align: right;
+}
+
+/* Wariant 2 – kafelki */
+
+.weather-dashboard {
+  max-width: 850px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f3f7fc;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.weather-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 110px;
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #dce7f3;
+}
+
+.weather-tile span {
+  color: #617386;
+  font-size: 14px;
+}
+
+.weather-tile strong {
+  color: #174b85;
+  font-size: 25px;
+}
+
+.weather-tile.temperature {
+  background: #dcecff;
+}
+
+.weather-tile.conditions {
+  grid-column: span 2;
+  background: #e7f1ff;
+}
+
+.weather-tile.conditions strong {
+  font-size: 19px;
+}
+
+/* Komunikat o braku danych */
+
+.error-card {
+  max-width: 600px;
+  padding: 12px;
+  background: #fff3f1;
+  color: #8b3027;
+}
+
+.back-button {
+  margin-top: 22px;
+}
+
+@media (max-width: 500px) {
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-tile.conditions {
+    grid-column: span 1;
+  }
+
+  .weather-row {
+    align-items: flex-start;
+  }
+}
