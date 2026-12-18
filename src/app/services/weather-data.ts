@@ -1,12 +1,21 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 
 export interface Weather {
-  locationId: number;
+  date: string;
   temperature: number;
-  humidity: number;
-  pressure: number;
-  windSpeed: number;
   description: string;
+}
+
+interface MeasurementResponse {
+  _embedded?: {
+    measurements: {
+      date: string;
+      temperature: number;
+      description: string;
+    }[];
+  };
 }
 
 @Injectable({
@@ -14,52 +23,17 @@ export interface Weather {
 })
 export class WeatherData {
 
-  private measurements: Weather[] = [
-    {
-      locationId: 1,
-      temperature: 18,
-      humidity: 65,
-      pressure: 1015,
-      windSpeed: 12,
-      description: 'Częściowe zachmurzenie'
-    },
-    {
-      locationId: 2,
-      temperature: 22,
-      humidity: 50,
-      pressure: 1012,
-      windSpeed: 8,
-      description: 'Słonecznie'
-    },
-    {
-      locationId: 3,
-      temperature: 16,
-      humidity: 70,
-      pressure: 1008,
-      windSpeed: 15,
-      description: 'Pochmurno'
-    },
-    {
-      locationId: 4,
-      temperature: 14,
-      humidity: 80,
-      pressure: 1010,
-      windSpeed: 20,
-      description: 'Przelotne opady'
-    },
-    {
-      locationId: 5,
-      temperature: 20,
-      humidity: 55,
-      pressure: 1018,
-      windSpeed: 10,
-      description: 'Słonecznie'
-    }
-  ];
+  private http = inject(HttpClient);
 
-  getWeather(locationId: number): Weather | undefined {
-    return this.measurements.find(
-      measurement => measurement.locationId === locationId
-    );
+  private apiUrl = 'http://localhost:8080/api/locations';
+
+  getWeather(locationId: number): Observable<Weather[]> {
+    return this.http
+      .get<MeasurementResponse>(
+        `${this.apiUrl}/${locationId}/measurements`
+      )
+      .pipe(
+        map(response => response._embedded?.measurements ?? [])
+      );
   }
 }

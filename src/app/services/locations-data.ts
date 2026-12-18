@@ -1,4 +1,7 @@
-import { Injectable } from '@angular/core';
+
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
 
 export interface Location {
   id: number;
@@ -6,20 +9,44 @@ export interface Location {
   country: string;
 }
 
+interface LocationResponse {
+  _embedded?: {
+    locations: {
+      city: string;
+      country: string;
+      _links: {
+        self: {
+          href: string;
+        };
+      };
+    }[];
+  };
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class LocationsData {
 
-  private locations: Location[] = [
-    { id: 1, name: 'Szczecin', country: 'Polska' },
-    { id: 2, name: 'Warszawa', country: 'Polska' },
-    { id: 3, name: 'Kraków', country: 'Polska' },
-    { id: 4, name: 'Gdańsk', country: 'Polska' },
-    { id: 5, name: 'Wrocław', country: 'Polska' }
-  ];
+  private http = inject(HttpClient);
 
-  getLocations(): Location[] {
-    return this.locations;
+  private apiUrl = 'http://localhost:8080/api/locations';
+
+  getLocations(): Observable<Location[]> {
+    return this.http.get<LocationResponse>(this.apiUrl).pipe(
+      map(response =>
+        (response._embedded?.locations ?? []).map(location => {
+          const id = Number(
+            location._links.self.href.split('/').pop()
+          );
+
+          return {
+            id: id,
+            name: location.city,
+            country: location.country
+          };
+        })
+      )
+    );
   }
 }

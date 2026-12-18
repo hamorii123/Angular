@@ -1,4 +1,10 @@
-import { Component, OnInit, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { RouterLink } from '@angular/router';
 import { LocationsData, Location } from '../services/locations-data';
 
@@ -7,6 +13,7 @@ import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-locations',
+  standalone: true,
   imports: [
     RouterLink,
     MatButtonModule,
@@ -18,14 +25,33 @@ import { MatCardModule } from '@angular/material/card';
 export class Locations implements OnInit {
 
   private locationsService = inject(LocationsData);
+  private cdr = inject(ChangeDetectorRef);
 
   locations: Location[] = [];
+  loading = true;
+  errorMessage = '';
 
-  // Wybór wyglądu: 1 lub 2
   variant: 1 | 2 = 1;
 
   ngOnInit(): void {
-    this.locations = this.locationsService.getLocations();
+    this.locationsService.getLocations().subscribe({
+      next: (data) => {
+        this.locations = data;
+        this.loading = false;
+
+        console.log('Pobrane lokalizacje:', data);
+
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        console.error('Błąd pobierania lokalizacji:', error);
+
+        this.errorMessage = 'Nie udało się pobrać lokalizacji z serwera.';
+        this.loading = false;
+
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   changeVariant(variant: 1 | 2): void {

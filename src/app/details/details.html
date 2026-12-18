@@ -1,3 +1,4 @@
+
 <h2>Dane meteorologiczne</h2>
 
 <div class="variant-switch">
@@ -16,91 +17,95 @@
   </button>
 </div>
 
-@if (weather) {
-  @if (variant === 1) {
-    <mat-card class="weather-list-card">
-      <mat-card-header>
-        <mat-card-title>Prognoza pogody</mat-card-title>
-        <mat-card-subtitle>
-          Lokalizacja ID: {{ locationId }}
-        </mat-card-subtitle>
-      </mat-card-header>
+@if (loading) {
+  <p>Ładowanie danych meteorologicznych...</p>
+}
 
-      <mat-card-content>
-        <div class="weather-row">
-          <span>Temperatura</span>
-          <strong>{{ weather.temperature }} °C</strong>
-        </div>
+@if (errorMessage) {
+  <mat-card class="error-card">
+    <mat-card-content>
+      <h3>Błąd pobierania danych</h3>
+      <p>{{ errorMessage }}</p>
+    </mat-card-content>
+  </mat-card>
+}
 
-        <div class="weather-row">
-          <span>Wilgotność</span>
-          <strong>{{ weather.humidity }} %</strong>
-        </div>
-
-        <div class="weather-row">
-          <span>Ciśnienie</span>
-          <strong>{{ weather.pressure }} hPa</strong>
-        </div>
-
-        <div class="weather-row">
-          <span>Prędkość wiatru</span>
-          <strong>{{ weather.windSpeed }} km/h</strong>
-        </div>
-
-        <div class="weather-row">
-          <span>Warunki</span>
-          <strong>{{ weather.description }}</strong>
-        </div>
-      </mat-card-content>
-    </mat-card>
-  }
-
-  @if (variant === 2) {
-    <mat-card class="weather-dashboard">
-      <mat-card-header>
-        <mat-card-title>Warunki pogodowe</mat-card-title>
-        <mat-card-subtitle>
-          Szczegółowe pomiary – lokalizacja ID: {{ locationId }}
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-content>
-        <div class="weather-grid">
-          <div class="weather-tile temperature">
-            <span>Temperatura</span>
-            <strong>{{ weather.temperature }} °C</strong>
-          </div>
-
-          <div class="weather-tile">
-            <span>Wilgotność</span>
-            <strong>{{ weather.humidity }} %</strong>
-          </div>
-
-          <div class="weather-tile">
-            <span>Ciśnienie</span>
-            <strong>{{ weather.pressure }} hPa</strong>
-          </div>
-
-          <div class="weather-tile">
-            <span>Prędkość wiatru</span>
-            <strong>{{ weather.windSpeed }} km/h</strong>
-          </div>
-
-          <div class="weather-tile conditions">
-            <span>Warunki atmosferyczne</span>
-            <strong>{{ weather.description }}</strong>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-  }
-} @else {
+@if (!loading && !errorMessage && weather.length === 0) {
   <mat-card class="error-card">
     <mat-card-content>
       <h3>Brak danych meteorologicznych</h3>
       <p>Nie znaleziono pomiarów dla wybranej lokalizacji.</p>
     </mat-card-content>
   </mat-card>
+}
+
+@if (!loading && !errorMessage && weather.length > 0) {
+
+  @if (variant === 1) {
+    <mat-card class="weather-list-card">
+      <mat-card-header>
+        <mat-card-title>Odczyty meteorologiczne</mat-card-title>
+        <mat-card-subtitle>
+          Lokalizacja ID: {{ locationId }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        @for (measurement of weather; track $index) {
+          <div class="weather-row">
+            <span>Temperatura</span>
+            <strong>{{ measurement.temperature }} °C</strong>
+          </div>
+
+          <div class="weather-row">
+            <span>Warunki</span>
+            <strong>{{ measurement.description }}</strong>
+          </div>
+
+          <div class="weather-row">
+            <span>Data pomiaru</span>
+            <strong>{{ measurement.date | date:'dd.MM.yyyy HH:mm' }}</strong>
+          </div>
+
+          @if (!$last) {
+            <hr>
+          }
+        }
+      </mat-card-content>
+    </mat-card>
+  }
+
+  @if (variant === 2) {
+    <div class="weather-grid">
+      @for (measurement of weather; track $index) {
+        <mat-card class="weather-dashboard">
+          <mat-card-header>
+            <mat-card-title>Warunki pogodowe</mat-card-title>
+            <mat-card-subtitle>
+              Lokalizacja ID: {{ locationId }}
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="weather-tile temperature">
+              <span>Temperatura</span>
+              <strong>{{ measurement.temperature }} °C</strong>
+            </div>
+
+            <div class="weather-tile conditions">
+              <span>Warunki atmosferyczne</span>
+              <strong>{{ measurement.description }}</strong>
+            </div>
+
+            <div class="weather-tile">
+              <span>Data pomiaru</span>
+              <strong>{{ measurement.date | date:'dd.MM.yyyy HH:mm' }}</strong>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
 }
 
 <a mat-raised-button color="primary" routerLink="/" class="back-button">
